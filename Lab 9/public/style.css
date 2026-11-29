@@ -1,0 +1,281 @@
+/* Original ShopZone Styles */
+body {
+    background: #10141c;
+    color: white;
+    font-family: Arial, sans-serif;
+    padding-bottom: 70px; /* Space for sticky live inspector trigger */
+}
+
+html {
+    scroll-behavior: smooth;
+    scroll-padding-top: 75px;
+}
+
+.navbar-brand {
+    font-size: 25px;
+}
+
+.navbar-brand span {
+    color: #00d9ff;
+}
+
+.nav-link:hover {
+    color: #00d9ff !important;
+}
+
+.hero {
+    padding: 100px 20px;
+    background: linear-gradient(135deg, #172b4d, #10141c, #123c50);
+}
+
+.hero h1 {
+    font-size: clamp(32px, 5vw, 55px);
+    font-weight: bold;
+    margin: 15px 0;
+}
+
+.hero h1 span {
+    color: #00d9ff;
+}
+
+.hero p {
+    color: #c3cbd8;
+}
+
+.btn-info {
+    background: #00d9ff;
+    border-color: #00d9ff;
+    color: #10141c;
+    font-weight: bold;
+}
+
+.btn-info:hover {
+    background: #00aeca;
+    border-color: #00aeca;
+}
+
+.section-title {
+    margin-bottom: 25px;
+    font-weight: bold;
+    border-left: 4px solid #00d9ff;
+    padding-left: 12px;
+}
+
+.product-card {
+    background: #1b2230;
+    color: white;
+    border: 1px solid #30394a;
+    border-radius: 15px;
+    overflow: hidden;
+    transition: 0.3s;
+}
+
+.product-card:hover {
+    transform: translateY(-8px);
+    box-shadow: 0 10px 25px #00d9ff20;
+}
+
+.product-card img {
+    height: 190px;
+    object-fit: cover;
+    width: 100%;
+}
+
+.price {
+    color: #00d9ff;
+    font-weight: bold;
+}
+
+#reviews {
+    background: #171d28;
+}
+
+.review-card,
+.form-card,
+.cart-box {
+    background: #1b2230;
+    border: 1px solid #30394a;
+    border-radius: 15px;
+    padding: 25px;
+    height: 100%;
+}
+
+.stars {
+    color: #ffc107;
+    font-size: 20px;
+}
+
+.form-control,
+.form-select {
+    background: #10141c;
+    color: white;
+    border: 1px solid #394355;
+}
+
+.form-control:focus,
+.form-select:focus {
+    background: #10141c;
+    color: white;
+    border-color: #00d9ff;
+    box-shadow: 0 0 0 0.2rem #00d9ff25;
+}
+
+.form-control::placeholder {
+    color: #929baa;
+}
+
+.form-select option {
+    background: #10141c;
+    color: white;
+}
+
+footer {
+    margin-top: 30px;
+    background: #080b10;
+    color: #929baa;
+}
+
+footer h5 {
+    color: #00d9ff;
+}
+
+@media (max-width: 576px) {
+    .hero {
+        padding: 70px 15px;
+    }
+
+    .navbar-nav {
+        font-size: 13px;
+    }
+}
+
+/* ============================================================ */
+/* NestJS Request Flow Live Inspector & Demonstration Additions */
+/* ============================================================ */
+
+.flow-banner {
+    background: linear-gradient(90deg, #1e1b4b, #0f172a);
+    border: 1px solid #6366f1;
+    border-radius: 16px;
+    padding: 25px;
+    margin-bottom: 40px;
+    box-shadow: 0 10px 30px rgba(99, 102, 241, 0.15);
+}
+
+.flow-steps-grid {
+    display: flex;
+    flex-wrap: wrap;
+    gap: 10px;
+    justify-content: center;
+    align-items: center;
+    margin: 20px 0;
+}
+
+.flow-step-badge {
+    background: #1b2230;
+    border: 1px solid #374151;
+    border-radius: 10px;
+    padding: 10px 14px;
+    text-align: center;
+    min-width: 110px;
+    transition: all 0.3s ease;
+    position: relative;
+}
+
+.flow-step-badge .step-num {
+    font-size: 11px;
+    color: #9ca3af;
+    text-transform: uppercase;
+    font-weight: 700;
+}
+
+.flow-step-badge .step-title {
+    font-size: 13px;
+    font-weight: 600;
+    color: #e5e7eb;
+}
+
+.flow-arrow {
+    color: #00d9ff;
+    font-weight: bold;
+    font-size: 18px;
+}
+
+.flow-step-badge.active-step {
+    border-color: #00d9ff;
+    background: rgba(0, 217, 255, 0.15);
+    box-shadow: 0 0 15px rgba(0, 217, 255, 0.4);
+    transform: scale(1.05);
+}
+
+.flow-step-badge.error-step {
+    border-color: #ef4444;
+    background: rgba(239, 68, 68, 0.15);
+    box-shadow: 0 0 15px rgba(239, 68, 68, 0.4);
+    transform: scale(1.05);
+}
+
+.terminal-box {
+    background: #090d16;
+    border: 1px solid #1f2937;
+    border-radius: 10px;
+    font-family: 'Consolas', 'Monaco', monospace;
+    font-size: 12.5px;
+    color: #38bdf8;
+    padding: 15px;
+    max-height: 250px;
+    overflow-y: auto;
+    white-space: pre-wrap;
+    line-height: 1.5;
+}
+
+.terminal-header {
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    border-bottom: 1px solid #1e293b;
+    padding-bottom: 8px;
+    margin-bottom: 10px;
+    color: #94a3b8;
+    font-size: 11px;
+    text-transform: uppercase;
+    letter-spacing: 0.5px;
+}
+
+.btn-test {
+    font-size: 13px;
+    font-weight: 600;
+    padding: 6px 14px;
+    border-radius: 8px;
+}
+
+.badge-tag {
+    font-size: 11px;
+    padding: 4px 8px;
+    border-radius: 6px;
+    font-weight: 600;
+}
+
+.auth-status-pill {
+    background: #1e293b;
+    border: 1px solid #334155;
+    border-radius: 20px;
+    padding: 4px 12px;
+    font-size: 12px;
+}
+
+/* Toast alert */
+#toastNotification {
+    position: fixed;
+    top: 80px;
+    right: 20px;
+    z-index: 9999;
+    min-width: 320px;
+    display: none;
+    animation: fadeIn 0.3s;
+}
+
+@keyframes fadeIn {
+    from { opacity: 0; transform: translateY(-10px); }
+    to { opacity: 1; transform: translateY(0); }
+}

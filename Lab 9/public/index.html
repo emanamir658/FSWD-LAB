@@ -1,0 +1,371 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1">
+    <title>ShopZone Store | NestJS Request Lifecycle</title>
+
+    <link href="https://cdn.jsdelivr.net/npm/bootstrap@5.3.3/dist/css/bootstrap.min.css" rel="stylesheet">
+    <link rel="stylesheet" href="style.css">
+</head>
+
+<body>
+
+<!-- Toast Notification -->
+<div id="toastNotification" class="alert alert-dismissible shadow-lg" role="alert">
+    <div id="toastContent">Notification message</div>
+</div>
+
+<!-- Navbar -->
+<nav class="navbar navbar-expand-lg navbar-dark bg-dark sticky-top">
+    <div class="container">
+        <a class="navbar-brand fw-bold" href="#">Shop<span>Zone.</span></a>
+
+        <div class="d-flex align-items-center ms-auto">
+            <span id="userStatusBadge" class="auth-status-pill me-3 d-none d-md-inline-block">
+                👤 Guest (Not Logged In)
+            </span>
+            <div class="navbar-nav flex-row flex-wrap align-items-center">
+                <a class="nav-link px-2" href="#home">Home</a>
+                <a class="nav-link px-2" href="#flow-demo">⚡ Flow Inspector</a>
+                <a class="nav-link px-2" href="#products">Products</a>
+                <a class="nav-link px-2" href="#reviews">Reviews</a>
+                <a class="nav-link px-2" href="#account" id="navAccountLink">Login</a>
+                <a class="nav-link px-2 text-warning fw-bold" href="#cart">
+                    🛒 Cart (<span id="cartCount">1</span>)
+                </a>
+            </div>
+        </div>
+    </div>
+</nav>
+
+<!-- Hero Section -->
+<section id="home" class="hero text-center">
+    <div class="container">
+        <div class="badge bg-primary px-3 py-2 mb-3">FSWD LAB 09 • NESTJS REQUEST LIFECYCLE</div>
+        <p class="text-info">YOUR STYLE, YOUR CHOICE</p>
+        <h1>Discover Your Next <span>Favorite</span></h1>
+        <p>Explore amazing products at affordable prices powered by a robust NestJS backend.</p>
+        <div class="d-flex justify-content-center gap-3 mt-3">
+            <a href="#products" class="btn btn-info btn-lg">Shop Now →</a>
+            <a href="#flow-demo" class="btn btn-outline-light btn-lg">View Request Flow ⚡</a>
+        </div>
+    </div>
+</section>
+
+<!-- NestJS Request Flow Live Inspector Section -->
+<section id="flow-demo" class="container py-5">
+    <div class="flow-banner">
+        <div class="d-flex justify-content-between align-items-center flex-wrap gap-2 mb-2">
+            <div>
+                <h3 class="fw-bold mb-1 text-white">⚡ NestJS Complete Request Lifecycle</h3>
+                <p class="text-secondary mb-0 small">
+                    Every API request to ShopZone passes through this complete 8-stage architectural pipeline.
+                </p>
+            </div>
+            <div class="d-flex gap-2 flex-wrap">
+                <button class="btn btn-sm btn-outline-info btn-test" onclick="simulateFullPipeline()">
+                    ▶ Test Full Pipeline
+                </button>
+                <button class="btn btn-sm btn-outline-warning btn-test" onclick="testGuardRejection()">
+                    🛡 Test Guard (401)
+                </button>
+                <button class="btn btn-sm btn-outline-danger btn-test" onclick="testPipeValidationRejection()">
+                    🔍 Test Pipe (400)
+                </button>
+                <button class="btn btn-sm btn-outline-secondary btn-test" onclick="testExceptionFilter()">
+                    💥 Test Filter (500)
+                </button>
+            </div>
+        </div>
+
+        <!-- 8 Stages Visual Pipeline -->
+        <div class="flow-steps-grid">
+            <div class="flow-step-badge" id="step-1">
+                <div class="step-num">Step 1</div>
+                <div class="step-title">Middleware</div>
+            </div>
+            <div class="flow-arrow">➔</div>
+            <div class="flow-step-badge" id="step-2">
+                <div class="step-num">Step 2</div>
+                <div class="step-title">Guards</div>
+            </div>
+            <div class="flow-arrow">➔</div>
+            <div class="flow-step-badge" id="step-3">
+                <div class="step-num">Step 3</div>
+                <div class="step-title">Interceptors (Pre)</div>
+            </div>
+            <div class="flow-arrow">➔</div>
+            <div class="flow-step-badge" id="step-4">
+                <div class="step-num">Step 4</div>
+                <div class="step-title">Pipes (Validation)</div>
+            </div>
+            <div class="flow-arrow">➔</div>
+            <div class="flow-step-badge" id="step-5">
+                <div class="step-num">Step 5</div>
+                <div class="step-title">Controller</div>
+            </div>
+            <div class="flow-arrow">➔</div>
+            <div class="flow-step-badge" id="step-6">
+                <div class="step-num">Step 6</div>
+                <div class="step-title">Service</div>
+            </div>
+            <div class="flow-arrow">➔</div>
+            <div class="flow-step-badge" id="step-7">
+                <div class="step-num">Step 7</div>
+                <div class="step-title">Interceptors (Post)</div>
+            </div>
+            <div class="flow-arrow">➔</div>
+            <div class="flow-step-badge" id="step-8">
+                <div class="step-num">Step 8</div>
+                <div class="step-title">Filters (Errors)</div>
+            </div>
+        </div>
+
+        <!-- Live Server Log Terminal -->
+        <div class="terminal-box">
+            <div class="terminal-header">
+                <span>🔴 Live Server Request Trace Console</span>
+                <span id="traceLatency">Latency: 0ms | Status: 200 OK</span>
+            </div>
+            <div id="flowLogOutput">// Ready. Perform any action (browse products, login, cart checkout, or click test buttons above) to see live NestJS request lifecycle logs...</div>
+        </div>
+    </div>
+</section>
+
+<!-- Products -->
+<section id="products" class="container py-5">
+    <div class="d-flex justify-content-between align-items-center flex-wrap gap-2 mb-4">
+        <h2 class="section-title mb-0">Featured Products</h2>
+        <div class="d-flex gap-2">
+            <input type="text" id="productSearchInput" class="form-control form-control-sm" placeholder="Search products..." style="max-width: 250px;">
+            <button class="btn btn-info btn-sm" onclick="searchProducts()">Search</button>
+            <button class="btn btn-outline-secondary btn-sm" onclick="resetProductSearch()">Reset</button>
+        </div>
+    </div>
+
+    <!-- Products Container (Rendered dynamically from NestJS API) -->
+    <div class="row g-4" id="productsContainer">
+        <!-- Default fallback rendered by JS on load -->
+        <div class="col-12 col-sm-6 col-lg-3">
+            <div class="card product-card h-100">
+                <img src="https://images.unsplash.com/photo-1505740420928-5e560c06d30e?w=500" class="card-img-top" alt="Headphones">
+                <div class="card-body">
+                    <h5>Wireless Headphones</h5>
+                    <p class="price">Rs. 4,500</p>
+                    <button class="btn btn-info w-100" onclick="addToCart(1, 'Wireless Headphones', 4500)">Add to Cart</button>
+                </div>
+            </div>
+        </div>
+
+        <div class="col-12 col-sm-6 col-lg-3">
+            <div class="card product-card h-100">
+                <img src="https://images.unsplash.com/photo-1523275335684-37898b6baf30?w=500" class="card-img-top" alt="Watch">
+                <div class="card-body">
+                    <h5>Classic Watch</h5>
+                    <p class="price">Rs. 3,200</p>
+                    <button class="btn btn-info w-100" onclick="addToCart(2, 'Classic Watch', 3200)">Add to Cart</button>
+                </div>
+            </div>
+        </div>
+
+        <div class="col-12 col-sm-6 col-lg-3">
+            <div class="card product-card h-100">
+                <img src="https://images.unsplash.com/photo-1542291026-7eec264c27ff?w=500" class="card-img-top" alt="Shoes">
+                <div class="card-body">
+                    <h5>Sport Shoes</h5>
+                    <p class="price">Rs. 5,000</p>
+                    <button class="btn btn-info w-100" onclick="addToCart(3, 'Sport Shoes', 5000)">Add to Cart</button>
+                </div>
+            </div>
+        </div>
+
+        <div class="col-12 col-sm-6 col-lg-3">
+            <div class="card product-card h-100">
+                <img src="https://images.unsplash.com/photo-1526170375885-4d8ecf77b99f?w=500" class="card-img-top" alt="Camera">
+                <div class="card-body">
+                    <h5>Digital Camera</h5>
+                    <p class="price">Rs. 8,500</p>
+                    <button class="btn btn-info w-100" onclick="addToCart(4, 'Digital Camera', 8500)">Add to Cart</button>
+                </div>
+            </div>
+        </div>
+    </div>
+</section>
+
+<!-- Reviews -->
+<section id="reviews" class="py-5">
+    <div class="container">
+        <div class="d-flex justify-content-between align-items-center mb-4">
+            <h2 class="section-title mb-0">Customer Reviews</h2>
+            <button class="btn btn-outline-info btn-sm" data-bs-toggle="modal" data-bs-target="#reviewModal">
+                + Write a Review
+            </button>
+        </div>
+
+        <div class="row g-4" id="reviewsContainer">
+            <div class="col-md-4">
+                <div class="review-card">
+                    <h5>Ali Ahmed</h5>
+                    <p class="stars">★★★★★</p>
+                    <p>"Great products and a smooth shopping experience!"</p>
+                </div>
+            </div>
+
+            <div class="col-md-4">
+                <div class="review-card">
+                    <h5>Sarah Khan</h5>
+                    <p class="stars">★★★★★</p>
+                    <p>"Beautiful quality and reasonable prices."</p>
+                </div>
+            </div>
+
+            <div class="col-md-4">
+                <div class="review-card">
+                    <h5>Hamza Malik</h5>
+                    <p class="stars">★★★★☆</p>
+                    <p>"Good collection. I would shop here again."</p>
+                </div>
+            </div>
+        </div>
+    </div>
+</section>
+
+<!-- Login and Signup -->
+<section id="account" class="container py-5">
+    <h2 class="section-title">Your Account</h2>
+
+    <div class="row g-4">
+        <div class="col-md-6">
+            <div class="form-card">
+                <h4>Login</h4>
+                <p class="text-secondary small">Demonstrates ValidationPipe & AuthService authentication</p>
+                <form id="loginForm" onsubmit="handleLogin(event)">
+                    <input type="email" id="loginEmail" class="form-control mb-3"
+                           placeholder="Email address (e.g. customer@shopzone.com)" required>
+                    <input type="password" id="loginPassword" class="form-control mb-3"
+                           placeholder="Password (min 6 characters)" required>
+                    <button class="btn btn-info w-100" type="submit">
+                        Login
+                    </button>
+                </form>
+                <div class="mt-3 text-secondary small">
+                    <strong>Demo Admin:</strong> admin@shopzone.com / admin123<br>
+                    <strong>Demo Customer:</strong> customer@shopzone.com / password123
+                </div>
+            </div>
+        </div>
+
+        <div class="col-md-6">
+            <div class="form-card">
+                <h4>Sign Up</h4>
+                <p class="text-secondary small">Demonstrates ValidationPipe schema checks & Conflict exception</p>
+                <form id="signupForm" onsubmit="handleSignup(event)">
+                    <input type="text" id="signupName" class="form-control mb-3"
+                           placeholder="Full name" required>
+                    <input type="email" id="signupEmail" class="form-control mb-3"
+                           placeholder="Email address" required>
+                    <input type="password" id="signupPassword" class="form-control mb-3"
+                           placeholder="Create password (min 6 characters)" required>
+                    <button class="btn btn-info w-100" type="submit">
+                        Create Account
+                    </button>
+                </form>
+            </div>
+        </div>
+    </div>
+</section>
+
+<!-- Cart -->
+<section id="cart" class="container py-5">
+    <h2 class="section-title">🛒 Your Shopping Cart</h2>
+
+    <div class="cart-box">
+        <div id="cartItemsList">
+            <!-- Dynamic Cart Items Rendered Here -->
+        </div>
+
+        <hr>
+
+        <div class="d-flex justify-content-between align-items-center flex-wrap gap-2">
+            <h5 class="mb-0">Total: <span id="cartTotalPrice" class="text-info">Rs. 4,500</span></h5>
+            <a href="#checkout" class="btn btn-info">Checkout →</a>
+        </div>
+    </div>
+</section>
+
+<!-- Checkout -->
+<section id="checkout" class="container py-5">
+    <h2 class="section-title">Checkout</h2>
+
+    <div class="form-card">
+        <p class="text-secondary small">
+            Submitting checkout triggers: <strong>Middleware ➔ Guard ➔ Interceptor ➔ Pipe (Nested DTO Validation) ➔ Controller ➔ Service ➔ Interceptor</strong>
+        </p>
+        <form id="checkoutForm" onsubmit="handleCheckout(event)">
+            <label class="form-label">Full Name</label>
+            <input type="text" id="orderFullName" class="form-control mb-3"
+                   placeholder="Enter your name" required>
+
+            <label class="form-label">Delivery Address</label>
+            <textarea id="orderAddress" class="form-control mb-3" rows="3"
+                      placeholder="Enter your address" required></textarea>
+
+            <label class="form-label">Payment Method</label>
+            <select id="orderPaymentMethod" class="form-select mb-3">
+                <option value="Cash on Delivery">Cash on Delivery</option>
+                <option value="Credit / Debit Card">Credit / Debit Card</option>
+            </select>
+
+            <button type="submit" class="btn btn-info w-100">
+                Place Order
+            </button>
+        </form>
+    </div>
+</section>
+
+<!-- Leave Review Modal -->
+<div class="modal fade" id="reviewModal" tabindex="-1" aria-hidden="true">
+    <div class="modal-dialog">
+        <div class="modal-content bg-dark text-white border-secondary">
+            <div class="modal-header border-secondary">
+                <h5 class="modal-title">Write Customer Review</h5>
+                <button type="button" class="btn-close btn-close-white" data-bs-dismiss="modal"></button>
+            </div>
+            <div class="modal-body">
+                <form id="reviewForm" onsubmit="handleReviewSubmit(event)">
+                    <div class="mb-3">
+                        <label class="form-label">Your Name</label>
+                        <input type="text" id="reviewAuthor" class="form-control" required placeholder="Ali Khan">
+                    </div>
+                    <div class="mb-3">
+                        <label class="form-label">Rating (1 to 5 Stars)</label>
+                        <select id="reviewRating" class="form-select">
+                            <option value="5">★★★★★ (5 Stars)</option>
+                            <option value="4">★★★★☆ (4 Stars)</option>
+                            <option value="3">★★★☆☆ (3 Stars)</option>
+                            <option value="2">★★☆☆☆ (2 Stars)</option>
+                            <option value="1">★☆☆☆☆ (1 Star)</option>
+                        </select>
+                    </div>
+                    <div class="mb-3">
+                        <label class="form-label">Review Comment</label>
+                        <textarea id="reviewComment" class="form-control" rows="3" required placeholder="Write your review..."></textarea>
+                    </div>
+                    <button type="submit" class="btn btn-info w-100">Submit Review</button>
+                </form>
+            </div>
+        </div>
+    </div>
+</div>
+
+<!-- Footer -->
+<footer class="text-center py-4">
+    <h5>ShopZone.</h5>
+    <p>© 2026 ShopZone. All rights reserved. • NestJS Request Flow Architecture</p>
+</footer>
+
+<script src="https://cdn.jsdelivr.net/npm/bootstrap@5.3.3/dist/js/bootstrap.bundle.min.js"></script>
+<script src="app.js"></script>
+</body>
+</html>
